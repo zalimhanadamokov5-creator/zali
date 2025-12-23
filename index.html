@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Школа №25 Нальчик - Дополнительные курсы</title>
+    <link rel="stylesheet" href="zalik.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-school"></i>
+                    <div>
+                        <h1>Школа №25</h1>
+                        <p>г. Нальчик, Кабардино-Балкария</p>
+                    </div>
+                </div>
+                <nav>
+                    <a href="index.html" class="active">Главная</a>
+                    <a href="courses.html">Курсы</a>
+                    <a href="about.html">О нас</a>
+                    <a href="login.html">Войти</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <h2>Дополнительные курсы школы №25</h2>
+            <p>Платные курсы от наших учителей для углубленного изучения предметов</p>
+            <a href="courses.html" class="btn">Посмотреть курсы</a>
+        </section>
+
+        <!-- Простой счетчик посещений -->
+        <div class="simple-counter">
+            <h2>Счетчик посещений</h2>
+            <div class="counter-number" id="visitCount">0</div>
+            <p>Вы посетитель сайта номер</p>
+            
+            <div class="counter-info">
+                <div class="counter-item">
+                    <h3>Всего посещений</h3>
+                    <div class="number" id="totalVisits">0</div>
+                </div>
+                <div class="counter-item">
+                    <h3>Ваш номер</h3>
+                    <div class="number" id="yourNumber">0</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="features">
+            <h2>Почему выбирают нашу школу?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Опытные учителя</h3>
+                    <p>Преподаватели высшей категории</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Качественное обучение</h3>
+                    <p>Современные методики преподавания</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <h3>Индивидуальный подход</h3>
+                    <p>Учет особенностей каждого ученика</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Школа №25</h3>
+                    <p>г. Нальчик, Кабардино-Балкария</p>
+                    <p>Телефон: +7 (8662) 123-45-67</p>
+                </div>
+                <div>
+                    <p><strong>Всего посетителей:</strong> <span id="footerVisits">0</span></p>
+                </div>
+            </div>
+            <p class="copyright">© 2024 Школа №25 г. Нальчик, Кабардино-Балкария</p>
+        </div>
+    </footer>
+
+    <script>
+        // ПРОСТОЙ СЧЕТЧИК ПОСЕЩЕНИЙ
+        // При каждом обновлении страницы добавляется 1
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Получаем элементы для отображения
+            const visitCountEl = document.getElementById('visitCount');
+            const totalVisitsEl = document.getElementById('totalVisits');
+            const yourNumberEl = document.getElementById('yourNumber');
+            const footerVisitsEl = document.getElementById('footerVisits');
+            
+            // Получаем текущее количество посещений из localStorage
+            let totalVisits = localStorage.getItem('school25_totalVisits');
+            
+            // Если это первый визит, инициализируем счетчик
+            if (!totalVisits) {
+                totalVisits = 1; // Начинаем с 1
+            } else {
+                totalVisits = parseInt(totalVisits) + 1; // Увеличиваем на 1
+            }
+            
+            // Сохраняем обновленное значение
+            localStorage.setItem('school25_totalVisits', totalVisits);
+            
+            // Ваш номер (просто показываем общее количество)
+            const yourNumber = totalVisits;
+            
+            // Отображаем значения
+            visitCountEl.textContent = totalVisits;
+            totalVisitsEl.textContent = totalVisits;
+            yourNumberEl.textContent = yourNumber;
+            footerVisitsEl.textContent = totalVisits;
+            
+            // Анимация счетчика
+            function animateCounter(element, target) {
+                let current = 0;
+                const increment = Math.ceil(target / 100);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = current;
+                }, 10);
+            }
+            
+            // Запускаем анимацию
+            animateCounter(visitCountEl, totalVisits);
+            animateCounter(totalVisitsEl, totalVisits);
+            animateCounter(yourNumberEl, yourNumber);
+            
+            // Информация в консоли
+            console.log('Вы посетитель сайта номер: ' + yourNumber);
+            console.log('Всего посещений: ' + totalVisits);
+        });
+    </script>
+</body>
+</html>

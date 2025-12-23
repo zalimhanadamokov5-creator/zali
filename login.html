@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - Школа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: #4a6fa5;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .school-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .school-city {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .login-form {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4a6fa5;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #4a6fa5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            background: #3a5a8a;
+        }
+        
+        .admin-info {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #4a6fa5;
+        }
+        
+        .admin-info h3 {
+            color: #4a6fa5;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .credentials {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .credential-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .cred-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .cred-value {
+            font-family: monospace;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .success-message {
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .error-message {
+            background: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .show-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #777;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .password-wrapper {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="school-name">Школа №25</div>
+            <div class="school-city">г. Нальчик</div>
+        </div>
+        
+        <div class="login-form">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Логин:</label>
+                    <input type="text" id="username" placeholder="Введите логин" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Введите пароль" required>
+                        <button type="button" class="show-password" onclick="togglePassword()">👁️</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">Войти в систему</button>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+                ✅ Вход выполнен успешно!
+            </div>
+            
+            <div id="errorMessage" class="error-message">
+                ❌ Неверный логин или пароль!
+            </div>
+            
+            <div class="admin-info">
+                <h3>📋 Тестовые данные для входа:</h3>
+                <div class="credentials">
+                    <div class="credential-item">
+                        <span class="cred-label">Логин:</span>
+                        <span class="cred-value">admin</span>
+                    </div>
+                    <div class="credential-item">
+                        <span class="cred-label">Пароль:</span>
+                        <span class="cred-value">admin</span>
+                    </div>
+                </div>
+                <p style="margin-top: 10px; color: #666; font-size: 14px;">
+                    Используйте эти данные для доступа к административной панели
+                </p>
+            </div>
+            
+            <div class="footer">
+                © 2024 Школа №25 г. Нальчик<br>
+                Все права защищены
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Показать/скрыть пароль
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const button = document.querySelector('.show-password');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                button.textContent = '🔒';
+            } else {
+                passwordInput.type = 'password';
+                button.textContent = '👁️';
+            }
+        }
+        
+        // Обработка формы входа
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Скрыть предыдущие сообщения
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Проверка логина и пароля
+            if (username === 'admin' && password === 'admin') {
+                successMessage.style.display = 'block';
+                
+                // Имитация перенаправления
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1500);
+            } else {
+                errorMessage.style.display = 'block';
+                
+                // Очистка поля пароля
+                document.getElementById('password').value = '';
+                document.getElementById('password').focus();
+            }
+        });
+        
+        // Автозаполнение для удобства тестирования
+        document.addEventListener('DOMContentLoaded', function() {
+            // Автозаполнение для демонстрации
+            setTimeout(() => {
+                document.getElementById('username').value = 'admin';
+                document.getElementById('password').value = 'admin';
+            }, 1000);
+            
+            console.log('Страница входа готова к использованию');
+            console.log('Для входа используйте:');
+            console.log('Логин: admin');
+            console.log('Пароль: admin');
+        });
+    </script>
+</body>
+</html>
